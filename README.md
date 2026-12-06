@@ -141,11 +141,11 @@ Los siguientes diagramas representan los flujos de navegación de **Espacio360**
 
 ### 4.1 Flujo de usuario Relator/Trabajador
 
-![Flujo usuario relator](docs/flujo-relator.png)
+![Flujo usuario relator](docs/flujo-relator.jpg)
 
 ### 4.2 Flujo de usuario Coordinador
 
-![Flujo usuario coordinador](docs/flujo-coord.png)
+![Flujo usuario coordinador](docs/flujo-coord.jpg)
 
 ---
 ## 5. Endpoints utilizados
