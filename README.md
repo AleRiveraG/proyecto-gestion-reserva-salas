@@ -13,6 +13,7 @@ Aplicación Android para solicitar, validar y administrar el uso de salas y reci
 5. [Endpoints utilizados](#5-endpoints-utilizados)
 6. [Pasos para ejecutar](#6-pasos-para-ejecutar)
 7. [Captura del APK firmado y archivo .jks](#7-captura-del-apk-firmado-y-archivo-jks)
+8. [Video resumen de la aplicación](#8-video-resumen-de-la-aplicación)
 
 ---
 
@@ -310,3 +311,9 @@ El APK de depuración se genera en `app/build/outputs/apk/debug/app-debug.apk`. 
 | Alias de la clave | *key0* |
 | Fecha de generación | *25/11/2026* |
 | Ubicación de entrega | *app/release/app-release.apk* |
+
+## 8. Video resumen de la aplicación
+
+A continuación, se presenta un video demostrativo del funcionamiento de la aplicación, donde se muestran sus principales funcionalidades y flujos de navegación.
+
+[![Ver demostración del proyecto](https://img.youtube.com/vi/O4CzBADxV6U/0.jpg)](https://youtu.be/O4CzBADxV6U)
