@@ -9,9 +9,10 @@ Aplicación Android para solicitar, validar y administrar el uso de salas y reci
 1. [Nombre del proyecto](#1-nombre-del-proyecto)
 2. [Integrantes](#2-integrantes)
 3. [Funcionalidades](#3-funcionalidades)
-4. [Endpoints utilizados](#4-endpoints-utilizados)
-5. [Pasos para ejecutar](#5-pasos-para-ejecutar)
-6. [Captura del APK firmado y archivo .jks](#6-captura-del-apk-firmado-y-archivo-jks)
+4. [Flujo de navegación](#4-flujo-de-navegación)
+5. [Endpoints utilizados](#5-endpoints-utilizados)
+6. [Pasos para ejecutar](#6-pasos-para-ejecutar)
+7. [Captura del APK firmado y archivo .jks](#7-captura-del-apk-firmado-y-archivo-jks)
 
 ---
 
@@ -134,7 +135,20 @@ Al enviar la solicitud, esta queda pendiente de validación por el coordinador.
 
 ---
 
-## 4. Endpoints utilizados
+## 4. Flujo de navegación
+
+Los siguientes diagramas representan los flujos de navegación de **Espacio360**, diferenciados según los perfiles de usuario Relator/Trabajador y Coordinador. En ellos se muestran las principales acciones, funcionalidades y decisiones que cada perfil puede realizar dentro de la aplicación, permitiendo comprender la organización y el recorrido de los usuarios a través del sistema.
+
+### 4.1 Flujo de usuario Relator/Trabajador
+
+![Flujo usuario relator](docs/flujo-relator.png)
+
+### 4.2 Flujo de usuario Coordinador
+
+![Flujo usuario coordinador](docs/flujo-coord.png)
+
+---
+## 5. Endpoints utilizados
 
 La aplicación consume una **API REST externa**, desplegada en un servidor remoto y organizada en **cinco microservicios independientes**, cada uno publicado en un puerto distinto. La comunicación se realiza mediante Retrofit, con intercambio de datos en formato JSON.
 
@@ -148,7 +162,7 @@ Las direcciones base se definen en el archivo `data/remote/RetrofitClient.kt`, c
 | Salas | 8084 | Catálogo y administración de recintos |
 | Autenticación y usuarios | 8085 | Registro, inicio de sesión y gestión de usuarios |
 
-### 4.1 Microservicio de autenticación y usuarios (puerto 8085)
+### 5.1 Microservicio de autenticación y usuarios (puerto 8085)
 
 | Método | Endpoint | Descripción | Acceso |
 |---|---|---|---|
@@ -166,7 +180,7 @@ El cliente también declara los endpoints de administración de usuarios, que re
 | PUT | `/api/usuarios/{id}` | Actualiza los datos de un usuario |
 | DELETE | `/api/usuarios/{id}` | Elimina un usuario |
 
-### 4.2 Microservicio de reservas (puerto 8082)
+### 5.2 Microservicio de reservas (puerto 8082)
 
 | Método | Endpoint | Descripción |
 |---|---|---|
@@ -183,7 +197,7 @@ El cliente también declara los endpoints de administración de usuarios, que re
 
 Los estados de una reserva son `PENDIENTE`, `APROBADA`, `RECHAZADA`, `FINALIZADA` y `CANCELADA`.
 
-### 4.3 Microservicio de salas (puerto 8084)
+### 5.3 Microservicio de salas (puerto 8084)
 
 | Método | Endpoint | Descripción |
 |---|---|---|
@@ -194,7 +208,7 @@ Los estados de una reserva son `PENDIENTE`, `APROBADA`, `RECHAZADA`, `FINALIZADA
 | PUT | `/api/salas/{id}` | Actualiza los datos de una sala |
 | PATCH | `/api/salas/{id}/estado?activa=` | Activa o desactiva una sala |
 
-### 4.4 Microservicio de horarios (puerto 8083)
+### 5.4 Microservicio de horarios (puerto 8083)
 
 | Método | Endpoint | Descripción |
 |---|---|---|
@@ -205,7 +219,7 @@ Los estados de una reserva son `PENDIENTE`, `APROBADA`, `RECHAZADA`, `FINALIZADA
 | PATCH | `/api/horarios/{id}/estado?activa=` | Activa o desactiva un horario |
 | DELETE | `/api/horarios/{id}` | Elimina un horario |
 
-### 4.5 Microservicio de auditoría (puerto 8081)
+### 5.5 Microservicio de auditoría (puerto 8081)
 
 | Método | Endpoint | Descripción |
 |---|---|---|
@@ -224,7 +238,7 @@ Los tipos de auditoría son `RESERVA`, `SALAS`, `HORARIOS` y `REPORTES`.
 
 ---
 
-## 5. Pasos para ejecutar
+## 6. Pasos para ejecutar
 
 ### Requisitos previos
 
@@ -276,17 +290,17 @@ El APK de depuración se genera en `app/build/outputs/apk/debug/app-debug.apk`. 
 
 ---
 
-## 6. Captura del APK firmado y archivo .jks
+## 7. Captura del APK firmado y archivo .jks
 
-### 6.1 Captura del APK firmado
+### 7.1 Captura del APK firmado
 
 ![APK firmado](docs/apk-firmado.png)
 
-### 6.2 Captura del archivo .jks
+### 7.2 Captura del archivo .jks
 
 ![Archivo .jks](docs/archivo-jks.png)
 
-### 6.3 Datos de la firma
+### 7.3 Datos de la firma
 
 | Dato | Valor |
 |---|---|
